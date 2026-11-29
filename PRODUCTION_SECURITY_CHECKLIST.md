@@ -1,5 +1,7 @@
 # Checklist de seguridad de producción
 
+> Estado vigente, 29/11/2026: `v1.0.0-rc2` publicado como pre-release, validado localmente y en GitHub Actions; **todavía no validado en producción**. Ver [registro RC2](docs/release/20261129_rc2-publicacion.md). Los procedimientos y pendientes de infraestructura de esta guía se conservan; su fecha y RC1 de origen son históricos.
+
 Candidato `v1.0.0-rc1` · 18/10/2026. No marcar una casilla por estar escrita en esta guía. Registrar fecha, responsable y evidencia del entorno al que aplica. Las pruebas locales automáticas no certifican SSL, correo, CDN, permisos del servidor ni restauraciones del hosting.
 
 **Clasificación:** AUTOMÁTICO = verificable por las suites del repositorio; MANUAL = revisión humana del candidato/configuración; HOSTING = depende de infraestructura; POST-DEPLOY = debe repetirse en la URL publicada. La aprobación final exige resolver los puntos aplicables de las cuatro categorías.

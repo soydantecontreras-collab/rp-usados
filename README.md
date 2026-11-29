@@ -1,6 +1,6 @@
 # RP Usados
 
-Sitio WordPress y panel privado de stock de RP Usados. Incluye el frontend público aprobado —Hero V2 prerender desktop/mobile, catálogo y ficha— y `/gestion`, construido sobre usuarios, permisos y datos reales de WordPress. Estado: candidato de entrega `v1.0.0-rc1`; no implica un deploy ni autorización de producción. Los vehículos DEMO pertenecen únicamente a las instancias de revisión y tests.
+Sitio WordPress y panel privado de stock de RP Usados. Incluye el frontend público aprobado —Hero V2 prerender desktop/mobile, catálogo y ficha— y `/gestion`, construido sobre usuarios, permisos y datos reales de WordPress. Estado: `v1.0.0-rc2` aprobado y publicado como pre-release, validado localmente y en GitHub Actions; todavía no validado en producción ni desplegado. Registro en [publicación RC2](docs/release/20261129_rc2-publicacion.md). Los vehículos DEMO pertenecen únicamente a las instancias de revisión y tests.
 
 ## Guías actuales de entrega
 

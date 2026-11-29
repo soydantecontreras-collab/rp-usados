@@ -1,6 +1,6 @@
 # Entrega técnica de RP Usados
 
-Estado documental: 18/10/2026 · candidato objetivo `v1.0.0-rc1`. Este documento describe la entrega y operación del sistema; no certifica un deploy realizado ni autorización de producción.
+Estado documental: 29/11/2026 · `v1.0.0-rc2` aprobado y publicado como [pre-release](https://github.com/soydantecontreras-collab/rp-usados/releases/tag/v1.0.0-rc2), sobre el commit `a91095968d499e5e933fdf65046d01e9c59fc73f`. Validado localmente y en GitHub Actions; todavía no validado en producción ni desplegado. El [registro de publicación](docs/release/20261129_rc2-publicacion.md) conserva CI, hashes y verificaciones. Este documento no autoriza un despliegue.
 
 ## Qué se entrega
 

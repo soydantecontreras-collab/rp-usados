@@ -1,3 +1,7 @@
 allowBuilds:
   '@parcel/watcher': false
   esbuild: true
+overrides:
+  # Scoped build-only major update authorized 2026-11-29; contract-tested on Node 24.
+  'archiver-utils@5.0.2>glob': 14.0.2
+  'glob@14.0.2>minimatch': 11.0.1

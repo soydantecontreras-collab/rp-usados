@@ -8,7 +8,7 @@
     "setup": "node tools/project-tasks.mjs setup",
     "build": "node tools/project-tasks.mjs build",
     "check": "node tools/project-tasks.mjs check",
-    "test": "node --test tools/hero-seek-controller.test.mjs tools/security-network.test.mjs tools/package.test.mjs tools/clean-preview.test.mjs",
+    "test": "node --test tools/hero-seek-controller.test.mjs tools/security-network.test.mjs tools/package.test.mjs tools/clean-preview.test.mjs tools/packaging-dependencies.test.mjs",
     "test:security": "node tools/security-tests.mjs",
     "test:cache": "node tools/cache-tests.mjs",
     "test:install": "node tools/package-install-tests.mjs",

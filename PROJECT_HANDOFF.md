@@ -1,10 +1,10 @@
 # Entrega técnica de RP Usados
 
-Estado documental: 29/11/2026 · `v1.0.0-rc2` aprobado y publicado como [pre-release](https://github.com/soydantecontreras-collab/rp-usados/releases/tag/v1.0.0-rc2), sobre el commit `a91095968d499e5e933fdf65046d01e9c59fc73f`. Validado localmente y en GitHub Actions; todavía no validado en producción ni desplegado. El [registro de publicación](docs/release/20261129_rc2-publicacion.md) conserva CI, hashes y verificaciones. Este documento no autoriza un despliegue.
+Estado documental: 02/12/2026 · `v1.0.0-rc3` aprobado y publicado como [pre-release](https://github.com/soydantecontreras-collab/rp-usados/releases/tag/v1.0.0-rc3), sobre `bf523c911b679c9b68bd0c5e2459435b9e41b53a`. Validado localmente y en GitHub Actions; todavía no validado en producción ni desplegado. **Desarrollo congelado hasta la instalación en producción.** El [registro de publicación](docs/release/20261202_rc3-publicacion.md) conserva identidad, CI, hashes y respaldos RC1/RC2. Este documento no autoriza un despliegue.
 
 ## Qué se entrega
 
-En la rama independiente `rc3/seo-comercial` se prepara una candidata **local** con las cinco correcciones autorizadas de metadatos, canonical, horarios y WhatsApp. La [revisión de seguridad posterior](docs/release/20261202_rc3-security.md) resuelve los siete avisos sin cambiar aplicación o ZIPs; verificación local completa aprobada. No reemplaza RC2 publicada ni está aprobada para push/despliegue; se conservan diseño, hero y arquitectura.
+La candidata aprobada integra las cinco correcciones autorizadas de metadatos, canonical, horarios y WhatsApp, y los parches compatibles de herramientas. Se conservan diseño, hero, funcionalidades y arquitectura. La [investigación de seguridad](docs/release/20261202_rc3-security.md) y el [registro de publicación](docs/release/20261202_rc3-publicacion.md) distinguen las pruebas locales, CI y pendientes de producción.
 
 - Tema clásico propio `theme/rp-usados/`, WordPress sin WooCommerce ni builders.
 - CPT `vehiculo` y esquema de metadatos existente, catálogo sin precios y ficha con precio y WhatsApp contextual.

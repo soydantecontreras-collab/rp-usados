@@ -1,6 +1,6 @@
 # Despliegue WordPress de RP Usados
 
-> Estado vigente, 29/11/2026: `v1.0.0-rc2` publicado como pre-release, validado localmente y en GitHub Actions; **todavía no validado en producción**. Ver [registro RC2](docs/release/20261129_rc2-publicacion.md). Los procedimientos y pendientes de infraestructura de esta guía se conservan; su fecha y RC1 de origen son históricos.
+> Estado vigente, 02/12/2026: `v1.0.0-rc3` publicada como pre-release, validada localmente y en GitHub Actions; **todavía no validada en producción**. Desarrollo congelado hasta su instalación. Ver [registro RC3](docs/release/20261202_rc3-publicacion.md). Se conservan los procedimientos y pendientes; los estados anteriores son históricos. No autoriza desplegar ni contratar servicios.
 
 Guía operativa del candidato `v1.0.0-rc1`, preparada el 18/10/2026. **Preparar un candidato no autoriza publicarlo.** El hosting, dominio y credenciales finales siguen pendientes; ninguna prueba local demuestra por sí sola que el hosting esté configurado.
 

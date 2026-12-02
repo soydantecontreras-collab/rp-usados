@@ -1,5 +1,7 @@
 # RP Usados — reglas permanentes del proyecto
 
+> Estado aprobado 02/12/2026: `v1.0.0-rc3`, código `bf523c9`, publicado como pre-release. **Desarrollo congelado hasta la instalación en producción.** No incorporar mejoras ni modificar dependencias, diseño, animaciones, funcionalidades o arquitectura. No desplegar ni contratar servicios o modificar dominio/DNS sin autorización posterior. Ver [registro de publicación](docs/release/20261202_rc3-publicacion.md).
+
 Este repositorio contiene la base del sitio de **RP Usados**, una concesionaria de vehículos usados de Ciudadela, Buenos Aires. Estas reglas son vinculantes para cualquier persona o agente que trabaje en el proyecto.
 
 ## Hechos confirmados

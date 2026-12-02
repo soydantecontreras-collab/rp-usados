@@ -1,5 +1,7 @@
 # RC3 revisada — investigación y corrección de los siete avisos
 
+> Registro histórico de preparación local. Revisión aprobada y publicada como v1.0.0-rc3 sobre bf523c9; ver [publicación y congelamiento](20261202_rc3-publicacion.md). Se conservan los resultados y límites de la fase local.
+
 02/12/2026 · Revisión local para aprobación. Sin push, despliegue, cambio de hosting o dominio. Se conservan las cinco mejoras comerciales, el diseño y la animación.
 
 ## Por qué RC2 tenía cero y después aparecieron siete

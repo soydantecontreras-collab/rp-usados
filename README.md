@@ -1,10 +1,10 @@
 # RP Usados
 
-Sitio WordPress y panel privado de stock de RP Usados. Incluye el frontend público aprobado —Hero V2 prerender desktop/mobile, catálogo y ficha— y `/gestion`, construido sobre usuarios, permisos y datos reales de WordPress. Estado: `v1.0.0-rc2` aprobado y publicado como pre-release, validado localmente y en GitHub Actions; todavía no validado en producción ni desplegado. Registro en [publicación RC2](docs/release/20261129_rc2-publicacion.md). Los vehículos DEMO pertenecen únicamente a las instancias de revisión y tests.
+Sitio WordPress y panel privado de stock de RP Usados. Incluye el frontend público aprobado —Hero V2 prerender desktop/mobile, catálogo y ficha— y `/gestion`, construido sobre usuarios, permisos y datos reales de WordPress. Estado: `v1.0.0-rc3` aprobado y publicado como pre-release, validado localmente y en GitHub Actions; todavía no validado en producción ni desplegado. **Desarrollo congelado hasta la instalación en producción.** Registro en [publicación RC3](docs/release/20261202_rc3-publicacion.md). Los vehículos DEMO pertenecen únicamente a las instancias de revisión y tests.
 
 ## Guías actuales de entrega
 
-Esta rama contiene la [RC3 revisada para aprobación](docs/release/20261202_rc3-security.md): conserva las cinco mejoras comerciales y corrige los siete avisos de herramientas con actualizaciones compatibles. La verificación completa y las nueve auditorías pasan. RC2 y la primera RC3 se conservan; sin aprobación de publicación o despliegue.
+La [RC3 publicada](docs/release/20261202_rc3-publicacion.md) corresponde al commit aprobado `bf523c9`: conserva las cinco mejoras comerciales y corrige los siete avisos de herramientas. CI y descargas públicas verificados. RC1 y RC2 siguen disponibles como respaldo; la instalación en producción requiere autorización posterior.
 
 - [Entrega y mapa del proyecto](PROJECT_HANDOFF.md).
 - [Despliegue en WordPress](PRODUCTION_DEPLOY.md).

@@ -31,6 +31,6 @@ switch (process.argv[2]) {
   case 'audit': await audit(); break;
   case 'verify':
     await build(); await check(); await node('security-tests.mjs'); await node('gestion-tests.mjs'); await node('cache-tests.mjs');
-    await node('security-http-qa.mjs'); await node('gestion-http-runner.mjs'); await node('public-http-runner.mjs'); await audit(); await node('package-release.mjs'); await node('package-install-tests.mjs'); break;
+    await node('security-http-qa.mjs'); await node('gestion-http-runner.mjs'); await node('public-http-runner.mjs'); await node('seo-http-tests.mjs'); await audit(); await node('package-release.mjs'); await node('package-install-tests.mjs'); break;
   default: throw new Error('Expected setup, build, check, audit or verify.');
 }

@@ -12,7 +12,7 @@ Implement the five approved corrections without new visual components, fields, s
 - Home/archive use approved institutional content and the existing local-institucional-960.jpg photo, not a stock unit chosen arbitrarily or a new hero asset. A vehicle uses its actual featured image; if absent on a legacy public item, explicitly fall back to the institutional photo without representing it as that vehicle's photo.
 - OG uses website type, site_name, current title, description, clean URL, image with dimensions/type/alt and locale. No social-only prices, ratings, financing promises, hours, engine or VIN invented.
 - Add explicit canonical only for non-singular Home/archive. WordPress retains singular vehicle/static-page canonicals; no filter rewriting unrelated pages. Query/tracking parameters do not enter OG/canonical URLs. Numbered archive URLs canonicalize to the archive because the existing query serves all stock without effective pagination.
-- Use stable separator ' | ' in the already encoded WhatsApp text. Do not weaken esc_url, double encode or strip protections.
+- Use stable separator ' | ' in the already encoded WhatsApp text. Decode WordPress title entities into readable characters before stripping tags and encoding the URL. Do not weaken esc_url, double encode or strip protections.
 - Remove only the unconfirmed hours span; existing map/meta layout and CSS are retained.
 
 ## Ownership / Relationships
@@ -24,6 +24,8 @@ Implement the five approved corrections without new visual components, fields, s
 | inc/vehicle-data.php | Existing contact string -> frontend.php esc_url output | 3 |
 | template-parts/home/location.php | Existing public text only | 3 |
 | tests/seo, tools/seo-http-tests.mjs | Real WP/HTTP/HTML regression, excluded from packages | 4 |
+| package.json scripts, tools/project-tasks.mjs | Integrate targeted test in the existing verify command; dependency fields unchanged | 4 |
+| tools/gestion-http-qa.mjs | Retain the inherited public-source freeze with only four explicit approved PHP exceptions, also checking untracked files | 5 |
 
 No persistence/role/backend changes. header.php, hero, CSS/JS, all images/videos, package dependencies and security plugin excluded after inspection. Tests cover installed/mounted real WP; existing full verification and paired RC2/RC3 captures check callers and visible scope.
 

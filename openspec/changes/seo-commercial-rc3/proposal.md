@@ -22,3 +22,5 @@ RC2 has no public descriptions/Open Graph and no explicit Home/archive canonical
 Runtime files: theme functions.php loader, new inc/seo.php, inc/vehicle-data.php message formatting, template-parts/home/location.php hours span. Tests/docs only otherwise. WordPress classic APIs remain authoritative. Source baseline ed899f0 contains RC2 a910959; independent branch rc3/seo-comercial. Original dirty documentation checkout is preserved.
 
 Acceptance: unique nonempty descriptions/OG on Home/archive/published vehicles; correct image identity/URL/state; no list prices or secret/draft metadata; exactly one native-compatible canonical; readable WhatsApp href; only authorized visible hours change; passing targeted and existing regressions. RC3 remains local pending approval.
+
+Verification finding: functional regressions pass; seven development-tool advisories were published after RC2 validation. Production dependency audit is clean. Dependencies remain outside the five authorized fixes; the non-green audit is documented, not ignored. RC3 is a local review candidate with this explicit exception, not an approved release.

@@ -208,8 +208,13 @@ try {
     check(`public ${path} no panel assets`, !await publicPage.locator('script[src*="rp-usados-security"],link[href*="rp-usados-security"]').count());
     check(`public ${path} still serves`, response.status() === 200);
   }
-  const trackedPublic = execFileSync('git', ['diff', '--name-only', '47e96a9090f273026c5c7c747cfad5aad3bcd82c', '--', 'theme/rp-usados/*.php', 'theme/rp-usados/style.css', 'theme/rp-usados/src', 'theme/rp-usados/assets/hero', 'theme/rp-usados/assets/institutional', 'plugins/rp-usados-security/inc/roles.php', 'plugins/rp-usados-security/inc/media.php'], { cwd: root, encoding: 'utf8' });
-  check('public sources and security policy intact', trackedPublic.trim() === '');
+  const protectedPaths = ['theme/rp-usados/*.php', 'theme/rp-usados/style.css', 'theme/rp-usados/src', 'theme/rp-usados/assets/hero', 'theme/rp-usados/assets/institutional', 'plugins/rp-usados-security/inc/roles.php', 'plugins/rp-usados-security/inc/media.php'];
+  const trackedPublic = execFileSync('git', ['diff', '--name-only', '47e96a9090f273026c5c7c747cfad5aad3bcd82c', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' });
+  const untrackedPublic = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' });
+  // Only these four approved RC3 metadata/text files may differ; SEO HTTP checks
+  // their behavior. All other public/hero sources and security policies stay locked.
+  const approvedMetadata = new Set(['theme/rp-usados/functions.php', 'theme/rp-usados/inc/seo.php', 'theme/rp-usados/inc/vehicle-data.php', 'theme/rp-usados/template-parts/home/location.php']);
+  check('only approved RC3 metadata/text differs; public design and security intact', (trackedPublic + '\n' + untrackedPublic).trim().split(/\r?\n/).filter(Boolean).every(path => approvedMetadata.has(path)));
   await page.goto(`${base}/gestion/`); await Promise.all([page.waitForNavigation(), page.getByRole('button', { name: 'Cerrar sesión' }).click()]);
   check('native logout returns to login', await page.locator('.login-form').count() === 1);
   // Generic messages and reasonable per-IP/account rate limit; run last.

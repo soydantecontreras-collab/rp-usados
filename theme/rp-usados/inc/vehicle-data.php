@@ -165,7 +165,8 @@ function rp_usados_vehicle_whatsapp_url( int $id ): string {
 	$number = rp_usados_sanitize_vehicle_value( $number, 'rp_whatsapp_numero' );
 	if ( '' === $number ) { return ''; }
 	$message = get_post_meta( $id, 'rp_whatsapp_mensaje', true ) ?: __( 'Hola, quiero consultar por esta unidad.', 'rp-usados' );
-	$message .= "\n" . wp_strip_all_tags( get_the_title( $id ) ) . "\n" . get_permalink( $id );
+	$title = wp_strip_all_tags( html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ) );
+	$message .= ' | ' . $title . ' | ' . get_permalink( $id );
 	return 'https://wa.me/' . $number . '?text=' . rawurlencode( $message );
 }
 

@@ -19,3 +19,4 @@ require_once RP_USADOS_PATH . '/inc/vehicle-admin.php';
 require_once RP_USADOS_PATH . '/inc/customizer.php';
 
 require_once RP_USADOS_PATH . '/inc/frontend.php';
+require_once RP_USADOS_PATH . '/inc/seo.php';

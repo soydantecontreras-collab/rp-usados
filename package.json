@@ -15,6 +15,7 @@
     "test:gestion": "node tools/gestion-tests.mjs",
     "test:http": "node tools/gestion-http-runner.mjs",
     "test:public": "node tools/public-http-runner.mjs",
+    "test:seo": "node tools/seo-http-tests.mjs",
     "test:security-http": "node tools/security-http-qa.mjs",
     "browsers:install": "pnpm --dir tools exec playwright install chromium",
     "preview:gestion": "node tools/gestion-preview.mjs",

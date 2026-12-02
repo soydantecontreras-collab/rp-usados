@@ -58,8 +58,8 @@ test('glob cancellation stops further filesystem reads after rejection', async (
 
 test('minimatch bounds optimization expansion while preserving ordinary matches', () => {
   const pattern = Array(30).fill('**/../a/b').join('/');
-  const bounded = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-  assert.equal(bounded.set.length, 64);
+  // Patched minimatch rejects excessive expansion instead of silently truncating.
+  assert.throws(() => new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }), { name: 'RangeError', message: /too many patterns/ });
   const ordinary = new Minimatch('**/../a/b/**/../c/d', { optimizationLevel: 2 });
   assert.equal(ordinary.set.length, 4);
   assert(ordinary.match('../a/b/../c/d'));

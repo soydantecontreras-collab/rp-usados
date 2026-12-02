@@ -4,7 +4,7 @@ Sitio WordPress y panel privado de stock de RP Usados. Incluye el frontend públ
 
 ## Guías actuales de entrega
 
-Esta rama prepara [RC3 local para revisión](docs/release/20261202_rc3.md): cinco correcciones comerciales/SEO autorizadas. RC2 publicada se conserva. La candidata tiene siete avisos nuevos en herramientas de desarrollo y no se declara validación global verde ni aprobación de publicación.
+Esta rama contiene la [RC3 revisada para aprobación](docs/release/20261202_rc3-security.md): conserva las cinco mejoras comerciales y corrige los siete avisos de herramientas con actualizaciones compatibles. La verificación completa y las nueve auditorías pasan. RC2 y la primera RC3 se conservan; sin aprobación de publicación o despliegue.
 
 - [Entrega y mapa del proyecto](PROJECT_HANDOFF.md).
 - [Despliegue en WordPress](PRODUCTION_DEPLOY.md).

@@ -4,7 +4,7 @@ Estado documental: 29/11/2026 · `v1.0.0-rc2` aprobado y publicado como [pre-rel
 
 ## Qué se entrega
 
-En la rama independiente `rc3/seo-comercial` se prepara una candidata **local** con las cinco correcciones autorizadas de metadatos, canonical, horarios y WhatsApp. Ver [RC3 y su salvedad de auditoría de herramientas](docs/release/20261202_rc3.md). No reemplaza RC2 publicada ni está aprobada para push/despliegue; se conservan diseño, hero y arquitectura.
+En la rama independiente `rc3/seo-comercial` se prepara una candidata **local** con las cinco correcciones autorizadas de metadatos, canonical, horarios y WhatsApp. La [revisión de seguridad posterior](docs/release/20261202_rc3-security.md) resuelve los siete avisos sin cambiar aplicación o ZIPs; verificación local completa aprobada. No reemplaza RC2 publicada ni está aprobada para push/despliegue; se conservan diseño, hero y arquitectura.
 
 - Tema clásico propio `theme/rp-usados/`, WordPress sin WooCommerce ni builders.
 - CPT `vehiculo` y esquema de metadatos existente, catálogo sin precios y ficha con precio y WhatsApp contextual.

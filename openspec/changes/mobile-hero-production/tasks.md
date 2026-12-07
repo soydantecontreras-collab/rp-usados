@@ -2,6 +2,6 @@
 - [x] Create/download current server backup before changing production.
 - [x] Integrate tested mobile RAF and exact tested 720p30 GOP1/poster with desktop untouched.
 - [x] Build, PHP syntax, manifest and controller tests; prepare minimal reversible package.
-- [ ] Apply staged files to production, purge affected caches and verify served media/JS.
-- [ ] Commit/push scoped changes; document rollback and physical production confirmation pending.
-- [ ] Retire lab when no longer needed, preserving reproducible source/results.
+- [x] Apply staged files to production, purge affected caches and verify served media/JS.
+- [x] Commit/push scoped changes; document rollback and physical production confirmation pending.
+- [x] Retire lab when no longer needed, preserving reproducible source/results.

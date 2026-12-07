@@ -1,0 +1,7 @@
+- [x] Preserve local untracked work, fetch and fast-forward main to remote RC3 checkpoint.
+- [x] Create/download current server backup before changing production.
+- [x] Integrate tested mobile RAF and exact tested 720p30 GOP1/poster with desktop untouched.
+- [x] Build, PHP syntax, manifest and controller tests; prepare minimal reversible package.
+- [ ] Apply staged files to production, purge affected caches and verify served media/JS.
+- [ ] Commit/push scoped changes; document rollback and physical production confirmation pending.
+- [ ] Retire lab when no longer needed, preserving reproducible source/results.

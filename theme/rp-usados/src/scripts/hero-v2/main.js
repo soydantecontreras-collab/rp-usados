@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createSeekController } from './seek-controller.js';
+import { createSeekController as createMobileSeekController } from './mobile-seek-controller.js';
 import { MOBILE_QUERY, selectMedia } from './responsive-media.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -27,7 +28,8 @@ function ensureMedia() {
   const bounds = stage.getBoundingClientRect();
   if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
   attempted = true;
-  media = createSeekController(video, poster, diagnostics, failure, () => restored);
+  const createController = device === 'mobile' ? createMobileSeekController : createSeekController;
+  media = createController(video, poster, diagnostics, failure, () => restored);
   media.setProgress(diagnostics.progress);
 }
 function progress(value) {

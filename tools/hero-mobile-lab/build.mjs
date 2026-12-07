@@ -1,0 +1,47 @@
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+const out=resolve('tools/.preview/hero-lab-package/hero-lab'),src=resolve('tools/.preview/hero-lab-src');
+mkdirSync(src,{recursive:true});mkdirSync(out,{recursive:true});
+const heroRoot=resolve('theme/rp-usados/src/scripts/hero-v2');
+const original=readFileSync(join(heroRoot,'seek-controller.js'),'utf8');
+writeFileSync(join(src,'original.js'),original);
+const parameterized=original.replace('const fps = 48,','const fps = window.__RP_LAB_CONFIG__.fps,').replace('* 143)', '* (fps * 3 - 1))');
+writeFileSync(join(src,'parameterized.js'),parameterized);
+let optimized=parameterized.replace('let callback = 0, requestStarted = 0;','let callback = 0, requestStarted = 0, scheduled = 0;');
+optimized=optimized.replace('  function pump() {','  function pump() { if (!scheduled && !disposed && !suspended) scheduled = requestAnimationFrame(() => { scheduled = 0; performSeek(); }); }\n  function performSeek() {');
+optimized=optimized.replace('    decoded = true;','    decoded = true;\n    busy = false; // Decoder finished; present callbacks remain observational, next seek waits for RAF.');
+optimized=optimized.replace('    reveal();\n  }\n  function loaded()', '    pump(); reveal();\n  }\n  function loaded()');
+optimized=optimized.replace('      disposed = true;', '      disposed = true;\n      cancelAnimationFrame(scheduled);');
+writeFileSync(join(src,'raf.js'),optimized);
+writeFileSync(join(src,'controller.js'),`import {createSeekController as original} from './original.js';import {createSeekController as parameterized} from './parameterized.js';import {createSeekController as raf} from './raf.js';export function createSeekController(...args){const c=window.__RP_LAB_CONFIG__;return (window.__RP_V2__?.device==='desktop'?original:c.controller==='raf'?raf:c.fps===48?original:parameterized)(...args);}`);
+copyFileSync(join(heroRoot,'responsive-media.js'),join(src,'responsive-media.js'));
+// Reproduce the isolated RC3 baseline, even after mobile production uses a new controller.
+let main=execFileSync('git',['show','bf523c911b679c9b68bd0c5e2459435b9e41b53a:theme/rp-usados/src/scripts/hero-v2/main.js'],{encoding:'utf8'}).replace("'./seek-controller.js'","'./controller.js'");
+main=main.replace('  diagnostics.device = device;',`  if(device==='mobile'){video.dataset.src=window.__RP_LAB_CONFIG__.video;document.querySelector('picture source').srcset=window.__RP_LAB_CONFIG__.poster;}\n  diagnostics.device = device;`);
+writeFileSync(join(src,'hero.js'),main);
+copyFileSync(resolve('tools/hero-mobile-lab/telemetry.js'),join(src,'telemetry.js'));
+writeFileSync(join(src,'entry.js'),`import {startTelemetry} from './telemetry.js';import {initHeaderNavigation} from '${pathToFileURL(resolve('theme/rp-usados/src/scripts/header-navigation.js')).href}';import {initButtonFeedback} from '${pathToFileURL(resolve('theme/rp-usados/src/scripts/button-feedback.js')).href}';if(location.hostname==='staging.rpusados.com'){window.__RP_LAB_CONFIG__=JSON.parse(document.body.dataset.lab);initHeaderNavigation();initButtonFeedback();startTelemetry(window.__RP_LAB_CONFIG__);import('./hero.js');}else{document.body.textContent='Sólo disponible en staging.rpusados.com';}`.replaceAll('file:///C:/','/C:/'));
+const {build}=await import(pathToFileURL(resolve('theme/rp-usados/node_modules/vite/dist/node/index.js')).href);
+await build({configFile:false,root:src,base:'/hero-lab/assets/',resolve:{alias:{gsap:resolve('theme/rp-usados/node_modules/gsap')}},build:{outDir:join(out,'assets'),emptyOutDir:true,rollupOptions:{input:join(src,'entry.js'),output:{entryFileNames:'entry.js',chunkFileNames:'[name]-[hash].js'}}}});
+const enc=JSON.parse(readFileSync(join(out,'encodings.json'),'utf8'));
+let html=await (await fetch('https://rpusados.com/')).text();
+html=html.replaceAll('https://rpusados.com','https://staging.rpusados.com').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+html=html.replace(/<link\b[^>]*rel=["'](?:preload|modulepreload)["'][^>]*>/gi,'');
+html=html.replace('</head>',`<meta name="robots" content="noindex,nofollow,noarchive"><style>.lab-metrics{position:fixed;z-index:99999;right:8px;top:70px;max-width:min(360px,92vw);max-height:70svh;overflow:auto;background:#161616;color:#fff;border:1px solid #555;padding:9px;font:11px monospace}.lab-metrics pre{white-space:pre-wrap;font:10px monospace}.lab-metrics a{color:#fff}.lab-metrics button{padding:8px;margin:8px}.lab-metrics p{font-size:10px}</style></head>`);
+const profiles=[];
+for(const e of enc.rows)for(const controller of ['original','raf']){
+ const id=e.id+(controller==='raf'?'-raf':''),label=e.id==='original'?(controller==='raf'?'Original + controlador RAF':'RC3 original'):`720p · ${e.fps} fps · GOP ${e.gop}`+(controller==='raf'?' · RAF':' · controlador original');
+ const config={...e,id,label,controller,video:`/hero-lab/media/${e.id}.mp4`,poster:`/hero-lab/media/${e.id}-poster.png`};
+ const dir=join(out,id);mkdirSync(dir,{recursive:true});
+ let page=html.replace('<body ',`<body data-lab='${JSON.stringify(config)}' `);
+ page=page.replace(/(data-mobile-src=")[^"]+"/,`$1${config.video}"`);
+ page=page.replace(/(<source media="\(max-width: 899px\)[^>]*?srcset=")[^"]+"/,`$1${config.poster}"`);
+ page=page.replace('</body>','<script type="module" src="/hero-lab/assets/entry.js"></script></body>');
+ writeFileSync(join(dir,'index.html'),page);profiles.push(config);
+}
+writeFileSync(join(out,'profiles.json'),JSON.stringify(profiles,null,2));
+writeFileSync(join(out,'index.html'),`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RP Usados · comparación hero mobile</title><style>body{max-width:780px;margin:40px auto;padding:20px;background:#111;color:#eee;font:16px system-ui}a{display:block;padding:16px;color:white;border-bottom:1px solid #444}p{line-height:1.6}</style><h1>Comparación del hero mobile</h1><p>Pruebas sólo en staging. Cada enlace abre una página completa con scroll nativo. El video desktop conserva RC3; para comparar estas variantes usá un celular. Mismo recorrido y duración. El panel de mediciones se puede plegar y permite exportar JSON.</p><p>Compará primero RC3, RC3 + RAF y 720p48 GOP4. Después GOP2/1 y 30fps. Primera pasada y recarga por separado; no se certifica caché CDN fría. No se envían métricas a ningún servidor.</p>${profiles.map(p=>`<a href="./${p.id}/">${p.label} — ${(p.bytes/1e6).toFixed(2)} MB</a>`).join('')}`);
+writeFileSync(join(out,'.htaccess'),'RewriteEngine On\nRewriteCond %{HTTP_HOST} !^staging\\.rpusados\\.com$ [NC]\nRewriteRule ^ - [F,L]\n<IfModule mod_headers.c>\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\n</IfModule>\n');
+console.log(JSON.stringify({out,profiles:profiles.length}));

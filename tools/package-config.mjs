@@ -4,7 +4,7 @@ export const packages = [
     files: ['archive-vehiculo.php', 'footer.php', 'front-page.php', 'functions.php', 'header.php', 'index.php', 'single-vehiculo.php', 'style.css',
       'assets/brand/silhouette.svg', 'assets/brand/whatsapp.svg',
       'assets/hero/v2/hero-desktop-1080-crf18.mp4', 'assets/hero/v2/hero-desktop-1080-crf18-poster.png',
-      'assets/hero/v2/hero-mobile-v4-1080-crf18.mp4', 'assets/hero/v2/hero-mobile-v4-1080-crf18-poster.png',
+      'assets/hero/v2/hero-mobile-v4-720-30-g1-crf18.mp4', 'assets/hero/v2/hero-mobile-v4-720-30-g1-crf18-poster.png',
       'assets/institutional/local-institucional-480.jpg', 'assets/institutional/local-institucional-960.jpg',
       'assets/institutional/local-institucional-480.webp', 'assets/institutional/local-institucional-720.webp', 'assets/institutional/local-institucional-960.webp',
       ...['catalog', 'contact', 'hero', 'hero-layout', 'location', 'services', 'trajectory'].map(name => `template-parts/home/${name}.php`),

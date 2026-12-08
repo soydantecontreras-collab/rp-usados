@@ -38,6 +38,14 @@ INOVANEX anuncia dos cuentas de correo para Personal en https://inovanex.com/web
 
 ## Respaldos y recuperación
 
+Actualización 08/12/2026: ver el registro
+`docs/release/20261208-backup-restore-verification.md`. Se comprobó una
+recuperación real del ZIP en carpeta privada del hosting y la importación de su
+SQL con arranque de WordPress en una instancia local aislada. No se restauró
+ninguna base activa. La frecuencia diaria está evidenciada por el calendario;
+la retención de 30 días es la política publicada, todavía sin confirmación
+contractual específica ni treinta días observables en esta cuenta reciente.
+
 - Inspeccionar Timeline Backups para **archivos y base de datos**: última copia exitosa, fechas disponibles, programación, retención y alcance de staging/producción.
 - La existencia de una copia manual no demuestra que haya programación automática. La caducidad del enlace de descarga tampoco equivale a la retención de snapshots.
 - La documentación de plataforma describe retenciones distintas según producto. No atribuir 7, 30 o 60 días a INOVANEX sin evidencia de la cuenta o confirmación contractual.
@@ -63,8 +71,9 @@ ubicación externa, cobertura de correo y costes de restauración.
 La pantalla de backup manual elimina los ZIP descargables tras 12 horas.
 El respaldo previo al cambio mobile se descargó y validó íntegro localmente:
 167.153.123 bytes, 7.829 archivos, sin errores de ZIP. Sus datos/hash y rollback
-constan en `docs/release/20261207-mobile-720p30.md`. No se ejecutó restauración ni
-se sobrescribió ningún entorno.
+constan en `docs/release/20261207-mobile-720p30.md`. Esa inspección del 07/12 no
+ejecutó restauraciones. El ensayo aislado posterior del 08/12 se documenta arriba;
+no se sobrescribieron producción ni staging.
 
 ## Prueba final en staging y limpieza
 

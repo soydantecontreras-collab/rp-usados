@@ -121,7 +121,21 @@ add_action( 'template_redirect', static function () {
 	}
 	if ( is_user_logged_in() ) {
 		if ( ! rp_usados_gestion_access() ) { $view = 'denied'; status_header( 403 ); }
-		elseif ( '/gestion/' === $path || '/gestion' === $path ) { $view = 'list'; }
+		elseif ( '/gestion/' === $path || '/gestion' === $path ) {
+			$view = 'list';
+			$action = $_POST['accion'] ?? '';
+			if ( 'POST' === $_SERVER['REQUEST_METHOD'] && in_array( $action, array( 'trash', 'restore' ), true ) ) {
+				$raw_id = $_POST['unidad'] ?? '';
+				$unit_id = is_string( $raw_id ) && ctype_digit( $raw_id ) ? (int) $raw_id : 0;
+				$result = rp_usados_gestion_trash_action( $action, $unit_id, $_POST['revision'] ?? null, $_POST['_rp_nonce'] ?? null );
+				if ( is_wp_error( $result ) ) { $error = $result; }
+				else {
+					$filter = 'trash' === $action ? 'papelera' : 'borradores';
+					wp_safe_redirect( add_query_arg( array( 'filtro' => $filter, 'resultado' => $action ), home_url( '/gestion/' ) ), 303 );
+					exit;
+				}
+			}
+		}
 		elseif ( preg_match( '#^/gestion/(nuevo|vehiculos/([1-9][0-9]*))/?$#D', $path, $match ) ) {
 			$id = isset( $match[2] ) ? (int) $match[2] : 0;
 			$object = $id ? rp_usados_gestion_object( $id ) : true;

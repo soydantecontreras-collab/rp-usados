@@ -176,10 +176,10 @@ function rp_usados_gestion_list( array $input = array() ) {
 	$filter = $input['filtro'] ?? 'activo';
 	$search = $input['buscar'] ?? '';
 	$page = $input['pagina'] ?? 1;
-	if ( ! is_string( $filter ) || ! in_array( $filter, array( 'activo', 'disponible', 'reservado', 'vendido', 'borradores' ), true ) || ! is_string( $search ) || strlen( $search ) > 160 || ! is_scalar( $page ) || ! preg_match( '/^[1-9][0-9]*$/D', (string) $page ) ) { return rp_usados_gestion_error( 'rp_filters', 'Filtros inválidos.' ); }
-	$args = array( 'post_type' => 'vehiculo', 'post_status' => 'borradores' === $filter ? 'draft' : 'publish', 'posts_per_page' => 20, 'paged' => (int) $page, 'orderby' => 'modified', 'order' => 'DESC' );
+	if ( ! is_string( $filter ) || ! in_array( $filter, array( 'activo', 'disponible', 'reservado', 'vendido', 'borradores', 'papelera' ), true ) || ! is_string( $search ) || strlen( $search ) > 160 || ! is_scalar( $page ) || ! preg_match( '/^[1-9][0-9]*$/D', (string) $page ) ) { return rp_usados_gestion_error( 'rp_filters', 'Filtros inválidos.' ); }
+	$args = array( 'post_type' => 'vehiculo', 'post_status' => match ( $filter ) { 'borradores' => 'draft', 'papelera' => 'trash', default => 'publish' }, 'posts_per_page' => 20, 'paged' => (int) $page, 'orderby' => 'modified', 'order' => 'DESC' );
 	$meta = array( 'relation' => 'AND' );
-	if ( 'borradores' !== $filter ) { $meta[] = array( 'key' => 'rp_estado_stock', 'value' => 'activo' === $filter ? array( 'disponible', 'reservado' ) : array( $filter ), 'compare' => 'IN' ); }
+	if ( ! in_array( $filter, array( 'borradores', 'papelera' ), true ) ) { $meta[] = array( 'key' => 'rp_estado_stock', 'value' => 'activo' === $filter ? array( 'disponible', 'reservado' ) : array( $filter ), 'compare' => 'IN' ); }
 	if ( '' !== trim( $search ) ) {
 		$terms = preg_split( '/\s+/u', trim( sanitize_text_field( $search ) ) );
 		foreach ( $terms as $term ) {

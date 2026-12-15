@@ -68,3 +68,9 @@ Al terminar, usá **Cerrar sesión**, especialmente en equipos compartidos. Guar
 ## Primera carga real
 
 Cargá primero una unidad autorizada, revisá catálogo, ficha, galería, precio y WhatsApp; después continuá con las demás. Nunca copies vehículos de prueba desde staging al stock real.
+
+### Eliminar y recuperar un vehículo
+
+1. En el listado, elegí **Eliminar vehículo** en la unidad correspondiente.
+2. Revisá el nombre en la confirmación y elegí **Mover a la papelera**. La unidad sale del catálogo y conserva sus datos y fotos.
+3. Para recuperarla, entrá a **Papelera** y elegí **Restaurar como borrador**. Revisala en **Borradores** antes de volver a publicarla.

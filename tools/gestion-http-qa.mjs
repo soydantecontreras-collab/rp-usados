@@ -160,7 +160,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#version').value === 'QA newer server DEMO');
   check('explicit conflict recovery gets current revision', await page.locator('#version').inputValue() === 'QA newer server DEMO');
   await page.goto(`${base}/gestion/`);
-  const row = page.locator(`.stock-row[data-id="${id}"]`); await row.locator('summary').click(); await row.locator('select').selectOption('vendido'); await row.getByRole('button', { name: 'Guardar estado' }).click();
+  const row = page.locator(`.stock-row[data-id="${id}"]`); await row.locator('.quick-state:not(.trash-confirm) summary').click(); await row.locator('select').selectOption('vendido'); await row.getByRole('button', { name: 'Guardar estado' }).click();
   check('sold confirmation exact wording', await page.locator('#confirm-text').textContent() === 'Este vehículo dejará de aparecer en el catálogo. No se eliminará.');
   await page.locator('[data-cancel]').click();
   check('cancel sold does not change server', (await call('GET', `vehiculos/${id}`)).data.estado === 'disponible');
@@ -192,6 +192,27 @@ try {
     check(`form responsive ${width}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({ path: resolve(screenshots, width === 1440 ? 'gestion-form-desktop.png' : `gestion-form-mobile-${width}.png`), fullPage: true });
   }
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${base}/gestion/`);
+    const targetId = width === 1440 ? fixture.vehicles[1] : fixture.vehicles[2];
+    const target = page.locator(`.stock-row[data-id="${targetId}"]`);
+    const title = await target.locator('h3').textContent();
+    await target.getByText('Eliminar vehículo', { exact: true }).click();
+    check(`trash dialog identifies vehicle ${width}`, (await page.locator('#confirm-text').textContent()).includes(title));
+    await page.keyboard.press('Escape');
+    check(`cancel preserves row ${width}`, await target.isVisible() && !(await page.locator('#confirm-dialog').isVisible()));
+    await target.getByText('Eliminar vehículo', { exact: true }).click();
+    await page.locator('[data-confirm]').click();
+    await page.waitForURL('**/gestion/?filtro=papelera&resultado=trash');
+    check(`vehicle in Papelera ${width}`, await target.isVisible());
+    const catalog = await anonymous.request.get(`${base}/vehiculos/`);
+    check(`trashed fixture removed from public catalog ${width}`, catalog.ok() && !(await catalog.text()).includes(title));
+    check(`trash responsive ${width}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await target.getByRole('button', { name: /Restaurar como borrador/ }).click();
+    await page.waitForURL('**/gestion/?filtro=borradores&resultado=restore');
+    check(`restored in drafts ${width}`, await target.isVisible());
+  }
   await page.setViewportSize({ width: 720, height: 500 }); await page.goto(`${base}/gestion/`);
   check('200% equivalent viewport reflow', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.keyboard.press('Tab');
@@ -209,12 +230,10 @@ try {
     check(`public ${path} still serves`, response.status() === 200);
   }
   const protectedPaths = ['theme/rp-usados/*.php', 'theme/rp-usados/style.css', 'theme/rp-usados/src', 'theme/rp-usados/assets/hero', 'theme/rp-usados/assets/institutional', 'plugins/rp-usados-security/inc/roles.php', 'plugins/rp-usados-security/inc/media.php'];
-  const trackedPublic = execFileSync('git', ['diff', '--name-only', '47e96a9090f273026c5c7c747cfad5aad3bcd82c', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' });
+  // Compare with the approved public site, including the production mobile hero.
+  const trackedPublic = execFileSync('git', ['diff', '--name-only', 'a86588b52ad88c7539f6892fcc853e1910c3441c', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' });
   const untrackedPublic = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' });
-  // Only these four approved RC3 metadata/text files may differ; SEO HTTP checks
-  // their behavior. All other public/hero sources and security policies stay locked.
-  const approvedMetadata = new Set(['theme/rp-usados/functions.php', 'theme/rp-usados/inc/seo.php', 'theme/rp-usados/inc/vehicle-data.php', 'theme/rp-usados/template-parts/home/location.php']);
-  check('only approved RC3 metadata/text differs; public design and security intact', (trackedPublic + '\n' + untrackedPublic).trim().split(/\r?\n/).filter(Boolean).every(path => approvedMetadata.has(path)));
+  check('approved public frontend and security policies intact', !(trackedPublic + untrackedPublic).trim());
   await page.goto(`${base}/gestion/`); await Promise.all([page.waitForNavigation(), page.getByRole('button', { name: 'Cerrar sesión' }).click()]);
   check('native logout returns to login', await page.locator('.login-form').count() === 1);
   // Generic messages and reasonable per-IP/account rate limit; run last.

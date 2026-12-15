@@ -14,6 +14,7 @@ require_once __DIR__ . '/inc/roles.php';
 require_once __DIR__ . '/inc/media.php';
 require_once __DIR__ . '/inc/cache.php';
 require_once __DIR__ . '/inc/gestion/service.php';
+require_once __DIR__ . '/inc/gestion/trash.php';
 require_once __DIR__ . '/inc/gestion/auth.php';
 require_once __DIR__ . '/inc/gestion/rest.php';
 require_once __DIR__ . '/inc/gestion/router.php';

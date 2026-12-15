@@ -1,5 +1,20 @@
 import { api, feedback, confirmAction } from './api.js';
 export function initList() {
+  document.querySelectorAll('.trash-confirm > summary').forEach(trigger => {
+    trigger.addEventListener('click', async event => {
+      if (typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+      event.preventDefault();
+      const details = trigger.parentElement;
+      const form = details.querySelector('form');
+      if (form.dataset.confirming) return;
+      form.dataset.confirming = 'yes';
+      try {
+        if (!await confirmAction(details.querySelector('p').textContent, 'Mover a la papelera')) return;
+        form.elements.revision.value = form.closest('.stock-row').dataset.revision;
+        form.requestSubmit();
+      } finally { delete form.dataset.confirming; }
+    });
+  });
   const labels = { disponible: 'Disponible', reservado: 'Reservado', vendido: 'Vendido' };
   document.querySelectorAll('.state-form').forEach(form => {
     form.addEventListener('submit', async event => {
@@ -15,6 +30,8 @@ export function initList() {
         const data = await api(`vehiculos/${row.dataset.id}/estado`, 'PATCH', { estado: selected, revision: row.dataset.revision });
         row.dataset.state = data.estado; row.dataset.revision = data.revision;
         form.querySelector('input[name="rp_vehicle[revision]"]').value = data.revision;
+        const trashRevision = row.querySelector('.trash-action [name="revision"]');
+        if (trashRevision) trashRevision.value = data.revision;
         row.querySelector('.state-label').textContent = labels[data.estado];
         form.closest('details').open = false;
         feedback(status, 'Cambios guardados');

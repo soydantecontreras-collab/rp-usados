@@ -26,5 +26,7 @@ foreach ( array( 'disponible', 'reservado', 'vendido', 'sin-foto', 'borrador', '
 }
 $front = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'qa-static-home', 'post_title' => 'QA Static Home' ) );
 $other = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'qa-other-page', 'post_title' => 'QA Other Page' ) );
+wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'pagina-ejemplo', 'post_title' => 'QA Página de ejemplo' ) );
+wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'publish', 'post_name' => 'hola-mundo', 'post_title' => 'QA Hola mundo' ) );
 flush_rewrite_rules();
 file_put_contents( '/gestion-output/seo-state.json', wp_json_encode( array( 'wp' => get_bloginfo( 'version' ), 'php' => PHP_VERSION, 'db' => get_class( $GLOBALS['wpdb'] ), 'records' => $records, 'front' => $front, 'other' => get_permalink( $other ) ) ) );

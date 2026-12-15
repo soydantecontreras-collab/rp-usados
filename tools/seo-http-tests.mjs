@@ -54,7 +54,16 @@ else{
 }
 report.pages.push({name,status:response.status(),description:data.description,og:data.og,canonical:data.canonical,wa:data.wa});
 }
-if(!staticHome){for(const path of ['/wp-json/rp-usados/v1/gestion/vehiculos','/?rest_route=/rp-usados/v1/gestion/vehiculos']){const r=await context.request.get(fixture.url+path);check(path+': private REST denied/noindex',r.status()===401&&r.headers()['x-robots-tag'].includes('noindex'));}}
+if(!staticHome){
+for(const path of ['/wp-json/rp-usados/v1/gestion/vehiculos','/?rest_route=/rp-usados/v1/gestion/vehiculos']){const r=await context.request.get(fixture.url+path);check(path+': private REST denied/noindex',r.status()===401&&r.headers()['x-robots-tag'].includes('noindex'));}
+const sitemapIndex=await context.request.get(fixture.url+'/wp-sitemap.xml');
+const indexXml=await sitemapIndex.text();
+check('sitemap index excludes authors and the sample-only post sitemap',sitemapIndex.ok()&&!/wp-sitemap-users|wp-sitemap-posts-post-/.test(indexXml));
+const pagesXml=await (await context.request.get(fixture.url+'/wp-sitemap-posts-page-1.xml')).text();
+check('page sitemap retains a regular page and excludes the sample',pagesXml.includes(state.other)&&!pagesXml.includes('/pagina-ejemplo/'));
+const vehiclesXml=await (await context.request.get(fixture.url+'/wp-sitemap-posts-vehiculo-1.xml')).text();
+check('vehicle sitemap retains published vehicles and excludes drafts',vehiclesXml.includes(state.records.disponible.path)&&!vehiclesXml.includes(state.records.borrador.path));
+}
 await context.close();await fixture.stop();fixture=null;
 }
 report.passed=report.checks.length;await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2));console.log('SEO HTTP: '+report.passed+' checks passed.');
